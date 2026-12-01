@@ -1,0 +1,31 @@
+{
+  "name": "soma-lunar-boulder-hazard-mapper",
+  "version": "1.0.0",
+  "description": "Scientific computer vision platform for automated lunar boulder detection, terrain analysis, and landing-site hazard assessment.",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:ai": "cd ai-engine && python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "keywords": [
+    "lunar",
+    "boulder-detection",
+    "computer-vision",
+    "hazard-mapping",
+    "aerospace",
+    "yolo11",
+    "gis"
+  ],
+  "author": "soma Planetary Science Team",
+  "license": "Apache-2.0"
+}
