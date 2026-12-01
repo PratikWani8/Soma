@@ -1,0 +1,41 @@
+model:
+  name: "soma-YOLO11-Lunar-Boulder"
+  version: "1.0.0"
+  architecture: "yolo11n"
+  weights_path: "models/weights/best.pt"
+  fallback_weights: "yolo11n.pt"
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  device: "cpu" # Auto-detects cuda if available
+
+tiling:
+  enabled: true
+  tile_size: 1024
+  overlap_ratio: 0.20
+  batch_size: 4
+  min_boulder_pixel_size: 4
+
+hazard:
+  grid_size: [20, 20]
+  default_profile: "lander"
+  profiles:
+    lander:
+      critical_boulder_diameter_m: 1.2
+      max_acceptable_density_m2: 0.015
+      exclusion_radius_m: 15.0
+      weights:
+        size: 0.50
+        density: 0.35
+        proximity: 0.15
+    rover:
+      max_traversable_diameter_m: 0.45
+      density_threshold_m2: 0.030
+      traversability_margin_m: 5.0
+      weights:
+        size: 0.40
+        density: 0.45
+        proximity: 0.15
+
+server:
+  host: "0.0.0.0"
+  port: 8000
