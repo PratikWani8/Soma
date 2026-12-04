@@ -1,3 +1,4 @@
+# This is a simple test script to check the AI microservice endpoints.
 import requests
 import time
 
