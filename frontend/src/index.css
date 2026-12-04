@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #101310;
+    --bg-secondary: #181C18;
+    --bg-panel: #202520;
+    --border-color: #343B34;
+    --text-primary: #E8EDE5;
+    --text-muted: #929D90;
+    --accent: #B7C99A;
+    --safe: #55A878;
+    --caution: #D7A94E;
+    --unsafe: #D96A5D;
+    --selection: #A8B7CF;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code, kbd, samp, pre, .font-mono {
+    font-family: 'IBM Plex Mono', Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Custom scientific scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101310;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343B34;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444D44;
+}
+
+/* Scientific crosshair cursor for terrain viewer */
+.cursor-crosshair-scientific {
+  cursor: crosshair;
+}
+
+/* NASA-style subtle telemetry grid overlay */
+.telemetry-grid {
+  background-image: 
+    linear-gradient(to right, rgba(52, 59, 52, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 59, 52, 0.25) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
