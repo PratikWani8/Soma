@@ -42,3 +42,16 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+
+datasets/lunar_boulders/images/train/*
+datasets/lunar_boulders/images/val/*
+datasets/lunar_boulders/labels/train/*
+datasets/lunar_boulders/labels/val/*
+!datasets/lunar_boulders/images/train/.gitkeep
+!datasets/lunar_boulders/images/val/.gitkeep
+!datasets/lunar_boulders/labels/train/.gitkeep
+!datasets/lunar_boulders/labels/val/.gitkeep
+datasets/lunar_boulders/images/test/*
+datasets/lunar_boulders/labels/test/*
+
+test-images
