@@ -1,0 +1,62 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: soma-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: soma
+    volumes:
+      - mongodb_data:/data/db
+
+  ai-engine:
+    build:
+      context: ./ai-engine
+      dockerfile: Dockerfile
+    container_name: soma-ai-engine
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    volumes:
+      - ./ai-engine:/app
+      - backend_uploads:/shared/uploads
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: soma-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongodb:27017/soma
+      - AI_SERVICE_URL=http://ai-engine:8000
+      - JWT_SECRET=soma-planetary-science-mission-control-jwt-secret-key-384
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+      - ai-engine
+    volumes:
+      - backend_uploads:/app/uploads
+      - backend_processed:/app/processed
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: soma-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
+  backend_uploads:
+  backend_processed:
